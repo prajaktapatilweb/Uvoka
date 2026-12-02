@@ -5,6 +5,7 @@ import { SmoothScrollProvider } from "@/providers/SmoothScrollProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { FloatingContactDock } from "@/components/layout/FloatingContactDock";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-heading",
@@ -134,6 +135,9 @@ export default function RootLayout({
           {/* Site Footer */}
           <Footer />
         </SmoothScrollProvider>
+
+        {/* Global Floating WhatsApp & Call Dock */}
+        <FloatingContactDock />
       </body>
     </html>
   );
