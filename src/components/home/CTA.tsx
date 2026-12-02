@@ -81,9 +81,11 @@ export function CTA() {
           </Badge>
         </div>
 
-        <h2 className="font-heading font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-white leading-tight tracking-tight text-balance" style={{ color: "white" }}>
-        Let's build your unforgettable brand today!
-         
+        <h2
+          className="font-body! font-extrabold text-3xl sm:text-4xl md:text-4xl lg:text-4xl text-white leading-tight tracking-tight text-balance"
+          style={{ color: "white", fontFamily: "var(--font-body), serif" }}
+        >
+          Let's build your unforgettable brand today!
         </h2>
 
         {/* <p className="max-w-2xl mx-auto text-base sm:text-lg text-white/80 leading-relaxed text-balance" style={{ color: "lightgray" }}>
