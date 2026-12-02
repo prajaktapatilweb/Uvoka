@@ -194,10 +194,10 @@ export const SERVICES_CATALOG: Record<string, ServiceDetail> = {
     ],
   },
 
-  "service-four": {
-    slug: "service-four",
-    title: "Executive Thought Leadership & Ghostwriting [Placeholder]",
-    heroBadge: "Keynote & Op-Ed Sprints",
+  "employee-generated-content": {
+    slug: "employee-generated-content",
+    title: "Employee Generated content (EGC) ",
+    heroBadge: "Sustainable Pipeline Building",
     heroDescription:
       "Bespoke executive ghostwriting, keynote repurposing, and media spotlight campaigns tailored to industry pioneers. [Confirmed details to be provided by client].",
     problemsSolved: [
@@ -228,10 +228,10 @@ export const SERVICES_CATALOG: Record<string, ServiceDetail> = {
     ],
   },
 
-  "service-five": {
-    slug: "service-five",
-    title: "B2B Social Selling Architecture [Placeholder]",
-    heroBadge: "Sales Team Enablement",
+  "instagram-personal-branding": {
+    slug: "instagram-personal-branding",
+    title: "Instagram Personal Branding",
+    heroBadge: "Visual Storytelling",
     heroDescription:
       "End-to-end enablement equipping founder-led sales teams with systematic playbook workflows and social selling tools. [Confirmed details to be provided by client].",
     problemsSolved: [

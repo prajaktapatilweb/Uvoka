@@ -32,14 +32,14 @@ export const STATISTICS: StatisticItem[] = [
   },
   {
     id: "clients",
-    value: 120,
+    value: 75,
     suffix: "+",
     label: "Founders & Brands Scaled",
     description: "Featured in top publications",
   },
   {
     id: "countries",
-    value: 14,
+    value: 3,
     suffix: "",
     label: "Countries Reached",
     description: "Dramatic visibility boost",

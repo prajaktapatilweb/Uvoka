@@ -1,13 +1,9 @@
 "use client";
 
-import Image from "next/image";
-import { Award, Trophy, Play, CheckCircle2, ArrowRight } from "lucide-react";
-import { AWARDS } from "@/data/homeData";
+import { Play, ArrowRight } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Button } from "@/components/common/Button";
-import { Badge } from "@/components/common/Badge";
-import { ParallaxImage } from "@/components/animations/ParallaxImage";
 import { MagneticButton } from "@/components/animations/MagneticButton";
 
 export function AboutPreview() {
@@ -20,18 +16,18 @@ export function AboutPreview() {
       />
 
       <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <SectionHeading
+          eyebrow="Our Story"
+          title="About UVOKA"
+          italicPhrase="UVOKA"
+          subtitle="UVOKA was born from the belief that credibility deserves visibility—and the right brand can open doors no résumé ever will."
+          align="left"
+          className="mb-8 lg:mb-4"
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
           {/* Left Column (6 cols): Editorial Company Story */}
           <div className="lg:col-span-6 space-y-6">
-            <SectionHeading
-              eyebrow="Our Story"
-              title="About UVOKA"
-              italicPhrase="UVOKA"
-              subtitle="UVOKA was born from the belief that credibility deserves visibility—and the right brand can open doors no résumé ever will."
-              align="left"
-              className="mb-0"
-            />
-
             <p className="text-base sm:text-lg text-[var(--color-text-secondary)] leading-relaxed">
             Founded by an alumnus of the Indian School of Business, UVOKA is a leading LinkedIn Personal branding agency helping executives, professionals and founders build unforgettable brands on LinkedIn. Our clientele ranges from C-level executives from Big4 companies to MBB Consultants to professionals like CAs and Lawyers, VCs and founders across industries like Fintech, risk management, real estate and B2B SaaS.
 
@@ -66,56 +62,17 @@ export function AboutPreview() {
             </div>
           </div>
 
-          {/* Right Column (6 cols): Overlapping Parallax Media, Video & Awards Card Layout */}
-          <div className="lg:col-span-6 space-y-6">
-            {/* Parallax Container 1: Editorial Showcase Card with Video Preview Interaction */}
-            <ParallaxImage speed={0.15}>
-              <div className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-ivory)]/50 backdrop-blur-md p-6 sm:p-8 shadow-[0_16px_40px_rgba(82,33,102,0.06)] relative overflow-hidden group">
-                <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4 mb-6">
-                  <div className="flex items-center gap-3">
-                    <div className="relative w-11 h-11 rounded-full overflow-hidden border border-[var(--color-border)] bg-white p-1 shadow-xs">
-                      <Image
-                        src="/logo/logo1.png"
-                        alt="UVOKA Seal"
-                        fill
-                        sizes="44px"
-                        className="object-contain"
-                      />
-                    </div>
-                    <div>
-                      <h4 className="font-heading font-bold text-base text-[var(--color-charcoal)]">
-                        Executive Agency Reel
-                      </h4>
-                      <span className="text-[10px] font-mono text-[var(--color-text-muted)]">
-                        Inside UVOKA&apos;s Positioning Methodology
-                      </span>
-                    </div>
-                  </div>
-
-                  <Badge variant="gold" size="sm" className="font-mono text-xs">
-                    Documentary
-                  </Badge>
-                </div>
-
-                {/* Video Preview Card with Play interaction */}
-                <div className="relative h-48 sm:h-56 w-full rounded-2xl bg-[var(--color-primary-dark)] flex items-center justify-center overflow-hidden group/video shadow-md cursor-pointer">
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-                  
-                  {/* Play Button */}
-                  <div className="relative z-10 w-16 h-16 rounded-full bg-[var(--color-gold)] text-[var(--color-charcoal)] flex items-center justify-center shadow-lg transition-transform duration-300 group-hover/video:scale-110">
-                    <Play className="w-6 h-6 fill-current ml-1" />
-                  </div>
-
-                  <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between text-xs text-white/80 font-mono">
-                    <span>Runtime: 2m 14s</span>
-                    <span className="text-[var(--color-gold)] font-medium">Watch Preview →</span>
-                  </div>
-                </div>
+          {/* Right Column (6 cols): Full-Height Video Screen */}
+          <div className="lg:col-span-6 flex">
+            <div className="relative w-full min-h-[260px] sm:min-h-[340px] lg:h-full rounded-3xl bg-[var(--color-primary-dark)] flex items-center justify-center overflow-hidden group/video shadow-xl cursor-pointer">
+              {/* Play Button */}
+              <div className="relative z-10 w-16 h-16 rounded-full bg-white text-[var(--color-primary)] flex items-center justify-center shadow-lg transition-transform duration-300 group-hover/video:scale-110">
+                <Play className="w-6 h-6 fill-current ml-1" />
               </div>
-            </ParallaxImage>
+            </div>
 
             {/* Parallax Container 2: Verified Awards Row */}
-            <div className="rounded-2xl border border-[var(--color-border)] bg-white/90 backdrop-blur-md p-6 shadow-sm">
+            {/* <div className="rounded-2xl border border-[var(--color-border)] bg-white/90 backdrop-blur-md p-6 shadow-sm">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <Trophy className="w-4 h-4 text-[var(--color-gold)]" />
@@ -148,7 +105,7 @@ export function AboutPreview() {
                   </div>
                 ))}
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </Container>

@@ -28,9 +28,9 @@ const IMG_BLEED_DESKTOP =
 const IMG_SCALE_MOBILE = "";
 
 const stats = [
-  { value: 50, suffix: "M+", label: "Organic views" },
+  { value: 100, suffix: "M+", label: "Organic views" },
   { value: 25, suffix: "+", label: "Clients served" },
-  { value: 7, suffix: "+", label: "Countries" },
+  { value: 3, suffix: "+", label: "Countries" },
 ];
 
 const STAR_PATH =
@@ -183,7 +183,10 @@ export function HeroNew() {
                          >
                              <span aria-hidden="true">
               
-                <span className="relative my-1 inline-block text-[0.8em] font-editorial font-bold leading-none text-[var(--brand-charcoal)]/35">
+              
+                  <span className="block font-editorial font-black text-[1.22em] tracking-tight text-[#131214]">We build</span>
+              <span className="sr-only">We build Legacies.</span>
+               <span className="relative my-1 inline-block text-[0.8em] font-editorial font-bold leading-none text-[var(--brand-charcoal)]/35">
                   Brands
                   <motion.span
                     className="absolute left-[-3%] top-1/2 h-[0.1em] w-[106%] origin-left rounded-full bg-[var(--brand-purple)] "
@@ -192,9 +195,6 @@ export function HeroNew() {
                     transition={{ duration: reduced ? 0 : 0.6, delay: reduced ? 0 : 1, ease: "easeOut" }}
                   />
                 </span>
-                  <span className="block font-editorial font-black text-[1.22em] tracking-tight text-[#131214]">We build</span>
-              <span className="sr-only">We build Legacies.</span>
-             
                 <span className="relative block w-fit  font-editorial font-extrabold  text-[var(--brand-purple)] max-lg:mx-auto">
                   Legacies.
                   <svg

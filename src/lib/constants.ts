@@ -47,15 +47,15 @@ export const SERVICES = [
   },
   {
     id: "04",
-    slug: "service-four",
-    title: "Executive Thought Leadership [Placeholder]",
+    slug: "employee-generated-content",
+    title: "Employee Generated content (EGC) ",
     shortDesc:
       "Bespoke executive ghostwriting, keynote repurposing, and media spotlight campaigns tailored to industry pioneers.",
   },
   {
     id: "05",
-    slug: "service-five",
-    title: "B2B Social Selling Architecture [Placeholder]",
+    slug: "instagram-personal-branding",
+    title: "Instagram Personal Branding",
     shortDesc:
       "End-to-end enablement equipping founder-led sales teams with systematic playbook workflows and social selling tools.",
   },

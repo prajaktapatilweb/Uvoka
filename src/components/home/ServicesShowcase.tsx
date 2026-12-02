@@ -71,16 +71,26 @@ export const SERVICES_DATA: Service[] = [
   {
     id: "linkedin-company-page-branding",
     number: "02",
-    title: "LinkedIn Company Page Branding",
+    title: "LinkedIn Company Branding",
     description:
       "We help build your company's brand along with yours, creating a cohesive presence that amplifies your personal authority.",
     icon: Building2,
     href: "/services",
     preview: "company",
   },
-  {
-    id: "linkedin-lead-generation",
+    {
+    id: "employee-generated-content",
     number: "03",
+    title: "Employee Generated content (EGC) ",
+    description:
+      "We help build a sustainable pipeline for you through an organic and personalized outreach method that converts connections into opportunities.",
+    icon: Target,
+    href: "/services",
+    preview: "leads",
+  },
+   {
+    id: "linkedin-lead-generation",
+    number: "04",
     title: "LinkedIn Lead Generation",
     description:
       "We help build a sustainable pipeline for you through an organic and personalized outreach method that converts connections into opportunities.",
@@ -88,9 +98,10 @@ export const SERVICES_DATA: Service[] = [
     href: "/services",
     preview: "leads",
   },
+
   {
     id: "instagram-personal-branding",
-    number: "04",
+    number: "05",
     title: "Instagram Personal Branding",
     description:
       "We help you build a recognizable Instagram presence through strategic content, consistent visual identity, and audience-focused storytelling that turns attention into trust.",
@@ -98,16 +109,7 @@ export const SERVICES_DATA: Service[] = [
     href: "/services",
     preview: "instagram",
   },
-  {
-    id: "content-creation-strategy",
-    number: "05",
-    title: "Content Creation & Strategy",
-    description:
-      "We create strategic, engaging content that communicates your expertise, strengthens your brand voice, and keeps your audience connected across digital platforms.",
-    icon: PenTool,
-    href: "/services",
-    preview: "content",
-  },
+
 ];
 
 /* =====================================================================
@@ -646,7 +648,7 @@ export function ServicesShowcase() {
     <section
       id="services-showcase"
       aria-label="Our services"
-      className="section-padding-lg relative overflow-hidden bg-gradient-to-b from-white via-[var(--color-ivory)]/60 to-white"
+      className="section-padding-lg relative overflow-hidden bg-[var(--color-ivory)]/40"
     >
       <div
         aria-hidden="true"
@@ -658,7 +660,7 @@ export function ServicesShowcase() {
           eyebrow="Our Services"
           title="Services Built to Grow Your Authority"
           italicPhrase="Grow Your Authority"
-          subtitle="Pick a service to see how we work and what it looks like in practice."
+          subtitle="We help build your content distribution end-to-end from Founder-led branding to Company branding to EGC"
           className="mb-10 md:mb-14"
         />
 

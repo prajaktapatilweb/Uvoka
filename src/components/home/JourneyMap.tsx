@@ -16,9 +16,12 @@ import {
   Check,
   Layers,
   MessagesSquare,
+  PenTool,
   PhoneCall,
+  Target,
   TrendingUp,
   UserCog,
+  Users,
 } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -29,7 +32,7 @@ const LOGO_SRC = "/images/uvoka-icon.png";
 
 /* How tall the desktop scroll area is. The circle stays in view while you scroll
    through (DESKTOP_SCROLL_VH - 100)vh. Lower = shorter, higher = slower. */
-const DESKTOP_SCROLL_VH = 260;
+const DESKTOP_SCROLL_VH = 320;
 
 const STEPS = [
   {
@@ -38,28 +41,43 @@ const STEPS = [
     text: "We ask you 50–60 questions about your personal and professional life to help us get into your shoes and understand your stories.",
   },
   {
-    icon: UserCog,
-    title: "Profile Optimization",
+    icon: Target,
+    title: "ICP Mapping",
     text: "Our team will then work on your headline, bio, banner etc. and give you your optimization in the next 24 hours.",
   },
   {
-    icon: Layers,
-    title: "Content Pillars",
+    icon: UserCog,
+    title: "Profile Opitmization",
     text: "We use frameworks like TOFU, MOFU, BOFU to give you the perfect mix of topics that you will love.",
   },
   {
-    icon: CalendarDays,
-    title: "Content Calendar",
+    icon: Layers,
+    title: "Content Strategy",
     text: "We share a Notion board with you with content every Monday. Which means zero follow-ups. Only 15–20 minutes of your time to approve content.",
   },
   {
     icon: MessagesSquare,
-    title: "Graphics Approval",
+    title: "Community + Engagement Strategy",
     text: "To communicate with you in real time and churn content as per your requirements, we create a WhatsApp/Slack group to communicate with you faster.",
   },
   {
+    icon: CalendarDays,
+    title: "Content Calendar ",
+    text: "We track your progress weekly to understand what's working and then deep dive every month to give you a detailed analysis.",
+  },
+  {
+    icon: Users,
+    title: "Community building",
+    text: "We track your progress weekly to understand what's working and then deep dive every month to give you a detailed analysis.",
+  },
+  {
+    icon: PenTool,
+    title: "Content Creation",
+    text: "We track your progress weekly to understand what's working and then deep dive every month to give you a detailed analysis.",
+  },
+  {
     icon: TrendingUp,
-    title: "Progress Report",
+    title: "Weekly and monthly reporting",
     text: "We track your progress weekly to understand what's working and then deep dive every month to give you a detailed analysis.",
   },
 ];
@@ -71,12 +89,12 @@ const stateOf = (i: number, active: number, complete: boolean): StepState =>
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /* ---------- desktop: scroll positions (0 to 1 of the pinned area) ---------- */
-const T = [0.06, 0.205, 0.35, 0.495, 0.64, 0.785]; // when each step becomes active
-const COMPLETE = 0.93; // when the whole journey is finished
+const COMPLETE = 0.94; // when the whole journey is finished
+const T = STEPS.map((_, i) => +(0.05 + i * ((COMPLETE - 0.05) / STEPS.length)).toFixed(4)); // when each step becomes active
 
 /* node positions on the circle (percent of the square box), starting at 12 o'clock */
 const RADIUS = 42;
-const angleOf = (i: number) => -90 + i * 60;
+const angleOf = (i: number) => -90 + i * (360 / STEPS.length);
 const NODES = STEPS.map((_, i) => {
   const a = (angleOf(i) * Math.PI) / 180;
   return {
@@ -162,8 +180,12 @@ function DesktopJourney({ heading, reduced }: { heading: React.ReactNode; reduce
   useMotionValueEvent(progress, "change", compute);
   useEffect(() => compute(progress.get()), []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // the path reaches step i exactly when step i activates (i / 6 of the circle)
-  const path = useTransform(progress, [T[0], T[5], COMPLETE], [0, 5 / 6, 1]);
+  // the path reaches step i exactly when step i activates (i / N of the circle)
+  const path = useTransform(
+    progress,
+    [T[0], T[STEPS.length - 1], COMPLETE],
+    [0, (STEPS.length - 1) / STEPS.length, 1],
+  );
   const smoothPath = useSpring(path, { stiffness: 110, damping: 24, mass: 0.5 });
   const pathLength = reduced ? path : smoothPath;
 
@@ -183,14 +205,14 @@ function DesktopJourney({ heading, reduced }: { heading: React.ReactNode; reduce
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const scrollable = el.offsetHeight - window.innerHeight;
-    const next = i < 5 ? T[i + 1] : COMPLETE;
+    const next = i < STEPS.length - 1 ? T[i + 1] : COMPLETE;
     window.scrollTo({
       top: top + scrollable * ((T[i] + next) / 2),
       behavior: reduced ? "auto" : "smooth",
     });
   };
 
-  const completedCount = complete ? 6 : Math.max(0, active);
+  const completedCount = complete ? STEPS.length : Math.max(0, active);
   const animateLoops = inView && !reduced;
   const step = active >= 0 ? STEPS[active] : null;
   const Icon = step?.icon;
@@ -207,7 +229,7 @@ function DesktopJourney({ heading, reduced }: { heading: React.ReactNode; reduce
         <div className="mt-4 grid min-h-0 grid-cols-[1fr_auto_1fr] items-center gap-6 xl:gap-12">
           {/* ---------- left: legend (click a title to jump) ---------- */}
           <div className="justify-self-end text-right">
-            <ul className="space-y-3">
+            <ul className="space-y-2 xl:space-y-2.5">
               {STEPS.map((s, i) => {
                 const st = stateOf(i, active, complete);
                 return (
@@ -244,7 +266,7 @@ function DesktopJourney({ heading, reduced }: { heading: React.ReactNode; reduce
             {/* scroll hint: a small mouse, not an arrow */}
             <motion.div
               animate={{ opacity: complete ? 0 : active < 0 ? 1 : 0.55 }}
-              className="mt-8 flex items-center justify-end gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60"
+              className="mt-5 xl:mt-7 flex items-center justify-end gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60"
             >
               Scroll or click a step
               <span className="relative flex h-8 w-5 justify-center rounded-full border border-white/40 pt-1.5">
@@ -336,11 +358,11 @@ function DesktopJourney({ heading, reduced }: { heading: React.ReactNode; reduce
                   complete ? "text-gold" : "text-white/60"
                 }`}
               >
-                {complete ? "Journey complete" : `${completedCount} of 6 complete`}
+                {complete ? "Journey complete" : `${completedCount} of ${STEPS.length} complete`}
               </p> */}
             </div>
 
-            {/* the six numbered circles (click to jump) */}
+            {/* the numbered step circles (click to jump) */}
             {STEPS.map((s, i) => {
               const st = stateOf(i, active, complete);
               const StepIcon = s.icon;
@@ -348,7 +370,7 @@ function DesktopJourney({ heading, reduced }: { heading: React.ReactNode; reduce
                 <div
                   key={s.title}
                   className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-                  style={{ left: `${NODES[i].x}%`, top: `${NODES[i].y}%`, width: "clamp(60px, 14%, 84px)" }}
+                  style={{ left: `${NODES[i].x}%`, top: `${NODES[i].y}%`, width: "clamp(54px, 12.5%, 76px)" }}
                 >
                   <motion.button
                     type="button"
@@ -376,7 +398,7 @@ function DesktopJourney({ heading, reduced }: { heading: React.ReactNode; reduce
             <motion.div
               aria-hidden="true"
               className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2"
-              style={{ left: markerLeft, top: markerTop, width: "clamp(72px, 17%, 100px)" }}
+              style={{ left: markerLeft, top: markerTop, width: "clamp(64px, 15%, 90px)" }}
             >
               <motion.div
                 initial={false}
@@ -426,7 +448,7 @@ function DesktopJourney({ heading, reduced }: { heading: React.ReactNode; reduce
                     </span>
                   </div>
                   {/* <p className="mt-5 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
-                    Step {pad(active + 1)} of 06
+                    Step {pad(active + 1)} of {pad(STEPS.length)}
                   </p> */}
                   <h3 className="mt-2 font-heading text-2xl font-bold !text-white">{step.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed !text-white/75 xl:text-base">{step.text}</p>
@@ -442,13 +464,13 @@ function DesktopJourney({ heading, reduced }: { heading: React.ReactNode; reduce
                     ))}
                   </div>
 
-                  {complete && active === 5 && (
+                  {complete && active === STEPS.length - 1 && (
                     <motion.p
                       initial={{ opacity: 0, y: 6 }}
                       animate={{ opacity: 1, y: 0 }}
                       className="mt-4 flex items-center gap-2 text-sm font-semibold text-gold"
                     >
-                      <Check className="h-4 w-4" strokeWidth={3} /> All six steps complete
+                      <Check className="h-4 w-4" strokeWidth={3} /> All nine steps complete
                     </motion.p>
                   )}
                 </motion.div>
@@ -460,7 +482,7 @@ function DesktopJourney({ heading, reduced }: { heading: React.ReactNode; reduce
                   exit={{ opacity: 0, transition: { duration: 0.2 } }}
                   className="rounded-3xl border border-dashed border-white/25 bg-white/5 p-8 text-center"
                 >
-                  <p className="font-heading text-lg font-bold !text-white">Six steps to authority</p>
+                  <p className="font-heading text-lg font-bold !text-white">Nine steps to authority</p>
                   <p className="mt-2 text-sm !text-white/70">Keep scrolling, or click any number, and that step will open here.</p>
                 </motion.div>
               )}
@@ -515,7 +537,7 @@ function MobileTimeline({ reduced }: { reduced: boolean }) {
   const goTo = (i: number) => {
     const el = boxRef.current;
     if (!el || !marks.length) return;
-    const next = i < 5 ? marks[i + 1] : 0.97;
+    const next = i < STEPS.length - 1 ? marks[i + 1] : 0.97;
     const target = marks[i] + Math.min(0.02, (next - marks[i]) / 3);
     const rect = el.getBoundingClientRect();
     const wanted = 0.55 * window.innerHeight - target * el.offsetHeight;
@@ -610,7 +632,7 @@ function MobileTimeline({ reduced }: { reduced: boolean }) {
                   </span>
                   <div>
                     <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
-                      Step {pad(i + 1)} of 06
+                      Step {pad(i + 1)} of {pad(STEPS.length)}
                     </p>
                     <button
                       type="button"

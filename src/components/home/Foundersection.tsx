@@ -17,12 +17,12 @@ const ease = [0.22, 1, 0.36, 1] as const;
    EDIT YOUR CONTENT HERE
    ===================================================================== */
 const FOUNDER = {
-  firstName: "Founder", // shown in the heading: "Hi, I'm <firstName>"
-  fullName: "Founder Name", // shown under the signature
-  initials: "FN", // shown if the photo cannot load
+  firstName: "Srihita Vanguri", // shown in the heading: "Hi, I'm <firstName>"
+  fullName: "Srihita Vanguri", // shown under the signature
+  initials: "SV", // shown if the photo cannot load
   role: "Founder & CEO, UVOKA",
   image: "/images/founder.jpg", // put the photo in /public/images/
-  linkedin: "https://www.linkedin.com/in/your-profile", // your LinkedIn URL
+  linkedin: "https://www.linkedin.com/in/srihitavanguri/", // your LinkedIn URL
   quote: "Your story is your strongest asset. We make sure the right people hear it.",
   bio: [
     "I started UVOKA with one belief: the best founders and executives are often the least visible online, and that costs them opportunities every single day.",
@@ -35,9 +35,9 @@ const FOUNDER = {
     "Working with leaders across 7+ countries",
   ],
   stats: [
-    { value: 50, suffix: "M+", label: "Organic views" },
+    { value: 100, suffix: "M+", label: "Organic views" },
     { value: 25, suffix: "+", label: "Clients served" },
-    { value: 7, suffix: "+", label: "Countries" },
+    { value: 3, suffix: "+", label: "Countries" },
   ],
 };
 
@@ -139,7 +139,7 @@ export function FounderSection() {
                     <TrendingUp className="h-5 w-5" />
                   </span>
                   <span>
-                    <span className="block font-heading text-xl font-extrabold leading-none text-primary">50M+</span>
+                    <span className="block font-heading text-xl font-extrabold leading-none text-primary">100M+</span>
                     <span className="mt-1 block text-[10px] font-semibold uppercase tracking-[0.1em] text-charcoal/60">
                       Organic views
                     </span>
@@ -244,7 +244,7 @@ export function FounderSection() {
               className="mt-6 font-heading text-4xl font-extrabold leading-[1.08] tracking-tight text-charcoal sm:text-5xl"
             >
               Hi, I&apos;m{" "}
-              <span className="relative inline-block font-editorial font-normal italic text-primary">
+              <span className="relative inline-block font-editorial font-bold  text-primary">
                 {FOUNDER.firstName}
                 <svg
                   aria-hidden="true"
@@ -317,7 +317,7 @@ export function FounderSection() {
             {/* signature + buttons */}
             <motion.div {...reveal(0.4)} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-6">
               <div>
-                <svg aria-hidden="true" viewBox="0 0 190 56" className="h-12 w-40 text-primary" fill="none">
+                {/* <svg aria-hidden="true" viewBox="0 0 190 56" className="h-12 w-40 text-primary" fill="none">
                   <motion.path
                     d="M4 38 C 16 6, 30 4, 28 28 C 27 44, 18 52, 40 30 C 52 18, 58 20, 56 32 C 55 40, 66 36, 76 22 C 84 10, 92 12, 90 26 C 88 40, 104 40, 116 24 C 126 12, 134 14, 132 28 C 130 42, 150 40, 186 18"
                     stroke="currentColor"
@@ -329,7 +329,8 @@ export function FounderSection() {
                     viewport={{ once: true }}
                     transition={{ duration: reduced ? 0 : 2, delay: 0.8, ease: "easeInOut" }}
                   />
-                </svg>
+                </svg> */}
+              
                 <p className="mt-1 text-xs font-semibold text-charcoal/70">{FOUNDER.fullName}</p>
               </div>
 

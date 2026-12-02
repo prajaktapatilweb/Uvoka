@@ -54,7 +54,7 @@ export function FeaturedIn() {
           animate={{ rotate: shouldReduceMotion ? 0 : 360 }}
           transition={shouldReduceMotion ? { duration: 0 } : { duration: 10, repeat: Infinity, ease: "linear" }}
         />
-        <div className="relative z-10 m-0.5 grid grid-cols-1 items-center gap-8 rounded-[15px] bg-primary p-6 sm:p-8 md:grid-cols-[minmax(220px,0.7fr)_1.3fr] md:gap-12 md:p-10">
+        <div className="relative z-10 m-0.5 grid grid-cols-1 items-center gap-8 rounded-[15px] bg-gradient-to-tr from-bg-dark via-primary to-bg-dark p-6 sm:p-8 md:grid-cols-[minmax(220px,0.7fr)_1.3fr] md:gap-12 md:p-10">
           <div>
             <h2
               id="featured-heading"

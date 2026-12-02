@@ -39,7 +39,7 @@ export default function Home() {
       {/* <ResultsCounter /> */}
       <ResultsCounter1/>
       
-      <FavikonCounter />
+      {/* <FavikonCounter /> */}
 
       {/* ── 06. Services -- Five Creative Animated Cards ── */}
       {/* <Services /> */}
