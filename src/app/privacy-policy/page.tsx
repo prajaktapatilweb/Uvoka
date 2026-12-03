@@ -1,201 +1,247 @@
 import { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheck, Lock, ArrowLeft, Mail } from "lucide-react";
+import {
+  ShieldCheck,
+  Database,
+  FileText,
+  Lock,
+  UserCheck,
+  RefreshCw,
+  Mail,
+  Phone,
+  ArrowLeft,
+} from "lucide-react";
 import { Container } from "@/components/common/Container";
-import { Badge } from "@/components/common/Badge";
-import { SITE_CONFIG } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | UVOKA",
   description:
-    "Review UVOKA's privacy policy and data governance practices. Learn how we safeguard executive data, confidentiality, and client information.",
+    "At UVOKA, we value your privacy and are committed to protecting your personal information.",
   alternates: { canonical: "https://www.uvoka.in/privacy-policy" },
 };
 
+const glassCardClass =
+  "rounded-2xl border border-white/15 bg-[var(--color-primary)]/25 p-6 sm:p-8 backdrop-blur-xl shadow-[0_20px_50px_-15px_rgba(0,0,0,0.45)] transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.08]";
+
 export default function PrivacyPolicyPage() {
   return (
-    <div className="flex flex-col w-full pb-20">
-      {/* ── Page Header ── */}
-      <section className="relative py-16 md:py-24 bg-gradient-to-b from-[var(--color-ivory)]/50 via-white to-white overflow-hidden border-b border-[var(--color-border)]">
-        <div
-          className="absolute top-10 right-10 w-96 h-96 rounded-full bg-[var(--color-primary)]/5 blur-3xl pointer-events-none"
-          aria-hidden="true"
-        />
+    <section className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[var(--color-primary-dark)] via-[var(--color-bg-dark)] to-[var(--color-bg-dark)] py-16 md:py-24 text-white">
+      {/* Subtle purple ambient glow orbs */}
+      <div
+        className="pointer-events-none absolute -top-24 right-1/4 h-[30rem] w-[30rem] rounded-full bg-[var(--color-primary)]/35 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute bottom-10 -left-24 h-[26rem] w-[26rem] rounded-full bg-[var(--color-primary-muted)]/20 blur-3xl"
+        aria-hidden="true"
+      />
 
-        <Container size="narrow" className="text-center space-y-6">
-          <Badge variant="gold" size="md" className="gap-1.5 uppercase font-bold tracking-wider">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            Legal & Governance
-          </Badge>
-
-          <h1 className="text-balance font-heading font-extrabold text-4xl sm:text-5xl md:text-6xl text-[var(--color-charcoal)] leading-tight">
-            Privacy <span className="gradient-text font-extrabold">Policy</span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-[var(--color-text-secondary)] leading-relaxed max-w-xl mx-auto">
-            Effective Date: January 1, 2026 · Last Updated: January 2026
-          </p>
-        </Container>
-      </section>
-
-      {/* ── Content Section ── */}
-      <section className="py-12 md:py-16 bg-white">
-        <Container size="narrow">
-          <div className="space-y-10 text-[var(--color-text-secondary)] text-sm sm:text-base leading-relaxed">
-            {/* Overview / Introduction */}
-            <div className="p-6 rounded-2xl bg-[var(--color-ivory)]/40 border border-[var(--color-border)] space-y-3">
-              <h2 className="text-lg font-bold font-heading text-[var(--color-charcoal)] flex items-center gap-2">
-                <Lock className="w-4 h-4 text-[var(--color-primary)]" />
-                Our Commitment to Executive Confidentiality
-              </h2>
-              <p>
-                At {SITE_CONFIG.name} (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;), we provide executive LinkedIn branding,
-                thought leadership architecture, and pipeline acceleration services. We recognize that our clients entrust us with sensitive
-                business ideas, executive perspectives, and strategic career narratives. We treat your privacy and proprietary information
-                with the highest standards of discretion and security.
-              </p>
-            </div>
-
-            {/* 1. Information We Collect */}
-            <div className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold font-heading text-[var(--color-charcoal)]">
-                1. Information We Collect
-              </h2>
-              <p>
-                We collect personal and professional information necessary to provide our bespoke advisory and content services:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>
-                  <strong className="text-[var(--color-charcoal)]">Contact Information:</strong> Full name, professional email address,
-                  telephone number, and company affiliation submitted via inquiry forms or calendar bookings.
-                </li>
-                <li>
-                  <strong className="text-[var(--color-charcoal)]">Executive Profile Data:</strong> LinkedIn profile URLs, CV/résumé details,
-                  professional bios, publication histories, and strategic business goals shared during onboarding or consultation.
-                </li>
-                <li>
-                  <strong className="text-[var(--color-charcoal)]">Communications & Transcripts:</strong> Recorded interview notes, briefing
-                  documents, strategic voice calibration recordings, and written communications exchanged during our engagement.
-                </li>
-                <li>
-                  <strong className="text-[var(--color-charcoal)]">Technical & Usage Data:</strong> IP addresses, browser types, device
-                  information, pages visited, and interaction data collected through standard cookies to optimize site performance.
-                </li>
-              </ul>
-            </div>
-
-            {/* 2. How We Use Your Information */}
-            <div className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold font-heading text-[var(--color-charcoal)]">
-                2. How We Use Your Information
-              </h2>
-              <p>We use the information gathered solely for legitimate commercial and advisory purposes:</p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>To architect bespoke LinkedIn content, editorial calendars, and executive narratives tailored to your industry positioning.</li>
-                <li>To conduct qualitative onboarding audits, audience analyses, and inbound lead conversion strategies.</li>
-                <li>To communicate service updates, strategic recommendations, invoice receipts, and scheduled review sessions.</li>
-                <li>To maintain, analyze, and optimize website security, responsiveness, and user experience.</li>
-              </ul>
-            </div>
-
-            {/* 3. Strict Non-Disclosure & Intellectual Property */}
-            <div className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold font-heading text-[var(--color-charcoal)]">
-                3. Strict Non-Disclosure & Confidentiality
-              </h2>
-              <p>
-                All ghostwritten materials, executive interviews, and corporate insights shared with {SITE_CONFIG.name} are treated under
-                strict non-disclosure obligations. We never publish case studies, mention client partnerships, or showcase performance metrics
-                without obtaining explicit written prior consent.
-              </p>
-            </div>
-
-            {/* 4. Data Sharing & Third-Party Service Providers */}
-            <div className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold font-heading text-[var(--color-charcoal)]">
-                4. Data Sharing & Third-Party Processors
-              </h2>
-              <p>
-                We do not sell, rent, or trade your personal or executive information. We share data only with trusted infrastructure providers
-                under rigorous data protection agreements:
-              </p>
-              <ul className="list-disc pl-6 space-y-2">
-                <li>Cloud hosting and deployment infrastructure (Vercel, Sanity CMS).</li>
-                <li>Secure calendar scheduling and CRM systems for consultation dispatch.</li>
-                <li>Analytics engines used strictly for aggregate website performance monitoring.</li>
-                <li>Legal compliance bodies when strictly required by enforceable judicial order or applicable statute.</li>
-              </ul>
-            </div>
-
-            {/* 5. Cookies & Tracking Technologies */}
-            <div className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold font-heading text-[var(--color-charcoal)]">
-                5. Cookies & Tracking Technologies
-              </h2>
-              <p>
-                Our website utilizes necessary and performance cookies to remember user preferences, ensure session stability, and evaluate
-                aggregate traffic patterns. You may instruct your browser to refuse all cookies or notify you when a cookie is issued, though
-                certain interactive features may function with reduced responsiveness.
-              </p>
-            </div>
-
-            {/* 6. Data Security & Storage */}
-            <div className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold font-heading text-[var(--color-charcoal)]">
-                6. Data Security & Retention
-              </h2>
-              <p>
-                We implement industry-standard encryption protocols (TLS/SSL in transit and AES-256 at rest) alongside role-based access
-                controls. Client records and editorial assets are retained only for the duration necessary to satisfy the commercial agreement
-                or fulfill regulatory obligations.
-              </p>
-            </div>
-
-            {/* 7. Your Statutory Rights */}
-            <div className="space-y-4">
-              <h2 className="text-xl sm:text-2xl font-bold font-heading text-[var(--color-charcoal)]">
-                7. Your Rights
-              </h2>
-              <p>
-                Depending on your geographic jurisdiction, you hold specific rights regarding your personal information, including the right
-                to access, rectify, restrict, or request permanent erasure of your data held in our systems.
-              </p>
-            </div>
-
-            {/* 8. Contact & Legal Inquiries */}
-            <div className="p-6 rounded-2xl bg-[var(--color-ivory)]/40 border border-[var(--color-border)] space-y-3">
-              <h2 className="text-lg font-bold font-heading text-[var(--color-charcoal)] flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[var(--color-primary)]" />
-                Contacting Our Privacy Officer
-              </h2>
-              <p>
-                If you have inquiries regarding this Privacy Policy, wish to exercise your data rights, or request an NDA execution before a
-                discovery session, please contact our legal desk directly:
-              </p>
-              <div className="text-[var(--color-charcoal)] font-semibold pt-1">
-                <a
-                  href={`mailto:${SITE_CONFIG.email}`}
-                  className="text-[var(--color-primary)] hover:underline inline-flex items-center gap-1.5"
-                >
-                  <Mail className="w-4 h-4" />
-                  {SITE_CONFIG.email}
-                </a>
-              </div>
-            </div>
-
-            {/* Back to Home Button */}
-            <div className="pt-6">
-              <Link
-                href="/"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-primary)] hover:text-[var(--color-primary-dark)] transition-colors"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Return to Homepage
-              </Link>
-            </div>
+      <Container size="narrow" className="relative z-10 space-y-10">
+        {/* Glassmorphic Header Card */}
+        <header className="rounded-3xl border border-white/15 bg-[var(--color-primary)]/30 p-8 sm:p-10 text-center backdrop-blur-xl shadow-[0_24px_60px_-20px_rgba(0,0,0,0.5)] space-y-5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white/90">
+            <ShieldCheck className="h-3.5 w-3.5 text-white" />
+            <span>Legal &amp; Governance</span>
           </div>
-        </Container>
-      </section>
-    </div>
+
+          <h2 className="font-heading text-4xl font-extrabold leading-tight tracking-tight text-white! sm:text-5xl md:text-6xl">
+            Privacy Policy
+          </h2>
+
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-white/80! sm:text-lg">
+            At UVOKA, we value your privacy and are committed to protecting your personal
+            information.
+          </p>
+        </header>
+
+        {/* Policy Sections */}
+        <div className="space-y-6">
+          {/* Information We Collect */}
+          <article className={glassCardClass}>
+            <div className="mb-4 flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white">
+                <Database className="h-5 w-5" />
+              </span>
+              <h3 className="font-heading text-xl font-bold text-white! sm:text-2xl">
+                Information We Collect
+              </h3>
+            </div>
+            <p className="mb-4 text-sm leading-relaxed text-white/80! sm:text-base">
+              We collect information that you provide directly to us when you:
+            </p>
+            <ul className="space-y-2.5 pl-1 text-sm text-white/80 sm:text-base">
+              {[
+                "Contact us through our website",
+                "Subscribe to our newsletter",
+                "Request our services",
+                "Interact with our social media accounts",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary-muted)] ring-2 ring-white/40"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          {/* How We Use Your Information */}
+          <article className={glassCardClass}>
+            <div className="mb-4 flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white">
+                <FileText className="h-5 w-5" />
+              </span>
+              <h3 className="font-heading text-xl font-bold text-white! sm:text-2xl">
+                How We Use Your Information
+              </h3>
+            </div>
+            <p className="mb-4 text-sm leading-relaxed text-white/80! sm:text-base">
+              We use the information we collect to:
+            </p>
+            <ul className="space-y-2.5 pl-1 text-sm text-white/80 sm:text-base">
+              {[
+                "Provide and improve our services",
+                "Respond to your inquiries and requests",
+                "Send you updates and marketing communications",
+                "Analyze usage patterns to enhance user experience",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary-muted)] ring-2 ring-white/40"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          {/* Data Security */}
+          <article className={glassCardClass}>
+            <div className="mb-4 flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white">
+                <Lock className="h-5 w-5" />
+              </span>
+              <h3 className="font-heading text-xl font-bold text-white! sm:text-2xl">
+                Data Security
+              </h3>
+            </div>
+            <p className="text-sm leading-relaxed text-white/80! sm:text-base">
+              We implement appropriate security measures to protect your personal information
+              from unauthorized access, alteration, disclosure, or destruction. However, no
+              method of transmission over the Internet or electronic storage is 100% secure,
+              so we cannot guarantee absolute security.
+            </p>
+          </article>
+
+          {/* Your Rights */}
+          <article className={glassCardClass}>
+            <div className="mb-4 flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white">
+                <UserCheck className="h-5 w-5" />
+              </span>
+              <h3 className="font-heading text-xl font-bold text-white! sm:text-2xl">
+                Your Rights
+              </h3>
+            </div>
+            <p className="mb-4 text-sm leading-relaxed text-white/80! sm:text-base">
+              You have certain rights regarding your personal information:
+            </p>
+            <ul className="space-y-2.5 pl-1 text-sm text-white/80 sm:text-base">
+              {[
+                "Access and receive a copy of your data",
+                "Rectify inaccurate or incomplete information",
+                "Request deletion of your personal data",
+                "Object to or restrict processing of your data",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-primary-muted)] ring-2 ring-white/40"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+
+          {/* Updates to This Policy */}
+          <article className={glassCardClass}>
+            <div className="mb-4 flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white">
+                <RefreshCw className="h-5 w-5" />
+              </span>
+              <h3 className="font-heading text-xl font-bold text-white! sm:text-2xl">
+                Updates to This Policy
+              </h3>
+            </div>
+            <p className="text-sm leading-relaxed text-white/80! sm:text-base">
+              We may update this Privacy Policy from time to time to reflect changes in our
+              practices or for legal, operational, or regulatory reasons. We will notify you of
+              any material changes by posting the updated policy on our website.
+            </p>
+          </article>
+
+          {/* Contact Us */}
+          <article className={glassCardClass}>
+            <div className="mb-4 flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white">
+                <Mail className="h-5 w-5" />
+              </span>
+              <h3 className="font-heading text-xl font-bold text-white! sm:text-2xl">
+                Contact Us
+              </h3>
+            </div>
+            <p className="mb-5 text-sm leading-relaxed text-white/80! sm:text-base">
+              If you have any questions about this Privacy Policy, please contact us at{" "}
+              <a
+                href="mailto:srihita@uvoka.co.in"
+                className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+              >
+                srihita@uvoka.co.in
+              </a>{" "}
+              or call us at{" "}
+              <a
+                href="tel:+917702141838"
+                className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+              >
+                7702141838
+              </a>
+              .
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="mailto:srihita@uvoka.co.in"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs sm:text-sm font-medium text-white transition-all hover:bg-white/20 hover:border-white/35"
+              >
+                <Mail className="h-4 w-4" />
+                <span>srihita@uvoka.co.in</span>
+              </a>
+              <a
+                href="tel:+917702141838"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs sm:text-sm font-medium text-white transition-all hover:bg-white/20 hover:border-white/35"
+              >
+                <Phone className="h-4 w-4" />
+                <span>7702141838</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        {/* Back to Home */}
+        <div className="flex justify-center pt-2">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-[var(--color-primary)] px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:bg-[var(--color-primary-muted)] hover:border-white/35 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            <span>Back to Home</span>
+          </Link>
+        </div>
+      </Container>
+    </section>
   );
 }
