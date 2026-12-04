@@ -445,7 +445,7 @@ export function LinkedInLeadGeneration() {
                   </div>
                   <ul className="mt-7 space-y-5">
                     {COMPLIANCE.map((c) => (
-                      <li key={c.title} className="flex gap-4 rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur">
+                      <li key={c.title} className="flex gap-4 rounded-[10px] border border-white/15 bg-white/[0.07] p-4 backdrop-blur">
                         <span className="w-16 shrink-0 pt-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">{c.tag}</span>
                         <span>
                           <span className="block font-body text-base font-bold !text-white">{c.title}</span>
