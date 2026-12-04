@@ -43,7 +43,16 @@ export function FeaturedIn() {
         className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-transparent"
       />
 
-      <Container  className="relative isolate overflow-hidden rounded-[10px] px-0 py-0 sm:px-0 md:px-0 lg:px-0">
+      <motion.div
+        initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 44 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{
+          duration: shouldReduceMotion ? 0.01 : 1.25,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+      >
+        <Container className="relative isolate overflow-hidden rounded-[10px] px-0 py-0 sm:px-0 md:px-0 lg:px-0">
         <motion.div
           aria-hidden="true"
           className="absolute -inset-1/6 z-0"
@@ -112,7 +121,8 @@ export function FeaturedIn() {
             ))}
           </motion.ul>
         </div>
-      </Container>
+        </Container>
+      </motion.div>
     </section>
   );
 }

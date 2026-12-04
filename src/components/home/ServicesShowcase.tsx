@@ -95,7 +95,7 @@ export const SERVICES_DATA: Service[] = [
     description:
       "We help build a sustainable pipeline for you through an organic and personalized outreach method that converts connections into opportunities.",
     icon: Target,
-    href: "/services",
+    href: "/services/linkedin-lead-generation",
     preview: "leads",
   },
 
@@ -668,7 +668,13 @@ export function ServicesShowcase() {
           {/* ================= left: navigation =================
               phones/tablets: one horizontal row of icons only
               desktop (lg+): vertical list with icon, number and title */}
-          <div className="relative [--icon-center:2.25rem] [--item-h:4.5rem]">
+          <motion.div
+            initial={{ opacity: 0, x: reduced ? 0 : -48 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: reduced ? 0.01 : 0.9, ease }}
+            className="relative [--icon-center:2.25rem] [--item-h:4.5rem]"
+          >
             {/* connecting line: horizontal on phones, progress fills towards the active icon */}
             <span
               aria-hidden="true"
@@ -718,10 +724,10 @@ export function ServicesShowcase() {
                     title={s.title}
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => setActive(i)}
-                    initial={{ opacity: 0, y: reduced ? 0 : 16 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, x: reduced ? 0 : -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: "-40px" }}
-                    transition={{ duration: 0.5, delay: reduced ? 0 : i * 0.08, ease }}
+                    transition={{ duration: reduced ? 0.01 : 0.55, delay: reduced ? 0 : i * 0.08, ease }}
                     whileHover={reduced || isActive ? undefined : { scale: 1.06 }}
                     className={`relative z-10 flex h-14 max-w-[4rem] flex-1 items-center justify-center gap-3 rounded-2xl border border-transparent transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:h-[var(--item-h)] lg:w-full lg:max-w-none lg:flex-none lg:justify-start lg:pl-3 lg:pr-4 lg:text-left ${
                       isActive
@@ -804,13 +810,17 @@ export function ServicesShowcase() {
                 );
               })}
             </div>
-          </div>
+          </motion.div>
 
           {/* ================= right: dynamic content panel ================= */}
-          <div
+          <motion.div
             id="services-panel"
             role="tabpanel"
             aria-labelledby={`service-tab-${service.id}`}
+            initial={{ opacity: 0, x: reduced ? 0 : 48 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: reduced ? 0.01 : 0.9, delay: reduced ? 0 : 0.1, ease }}
             className="relative overflow-hidden rounded-[28px] border border-[var(--color-border)] bg-white p-5 shadow-[0_30px_80px_-30px_rgba(82,33,102,0.25)] sm:p-8 lg:min-h-[500px] lg:p-10"
           >
             <span
@@ -867,7 +877,7 @@ export function ServicesShowcase() {
                 <ServicePreview service={service} />
               </motion.div>
             </AnimatePresence>
-          </div>
+          </motion.div>
         </div>
       </Container>
     </section>

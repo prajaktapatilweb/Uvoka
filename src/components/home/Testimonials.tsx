@@ -8,8 +8,10 @@ import { TESTIMONIALS } from "@/data/homeData";
 import { Container } from "@/components/common/Container";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Badge } from "@/components/common/Badge";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function Testimonials() {
+  const reduced = useReducedMotion();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isQuoteExpanded, setIsQuoteExpanded] = useState(false);
@@ -65,7 +67,13 @@ export function Testimonials() {
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          <div className="relative mt-8 min-h-[280px] rounded-3xl rounded-tr-none border border-[var(--color-border)] bg-white/90 px-6 pb-6 pt-8 shadow-[0_20px_50px_rgba(82,33,102,0.08)] backdrop-blur-md sm:px-8 sm:pb-8">
+          <motion.div
+            initial={{ opacity: 0, y: reduced ? 0 : 44 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: reduced ? 0.01 : 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mt-8 min-h-[280px] rounded-3xl rounded-tr-none border border-[var(--color-border)] bg-white/90 px-6 pb-6 pt-8 shadow-[0_20px_50px_rgba(82,33,102,0.08)] backdrop-blur-md sm:px-8 sm:pb-8"
+          >
             {/* Top Metallic Gold Accent Bar */}
             <div
               className="absolute left-0 right-0 top-0 h-[3px] rounded-tl-3xl bg-gradient-to-r from-[var(--color-primary)] via-[var(--color-gold)] to-[var(--color-primary)]"
@@ -147,7 +155,7 @@ export function Testimonials() {
                 </div>
               </motion.div>
             </AnimatePresence>
-          </div>
+          </motion.div>
 
           {/* Navigation Controls & Pagination */}
           <div className="mt-8 flex items-center justify-between">

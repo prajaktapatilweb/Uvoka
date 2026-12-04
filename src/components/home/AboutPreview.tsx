@@ -1,12 +1,16 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { Play, ArrowRight } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Button } from "@/components/common/Button";
 import { MagneticButton } from "@/components/animations/MagneticButton";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function AboutPreview() {
+  const reduced = useReducedMotion();
+
   return (
     <section id="about-section" className="section-padding-lg bg-[var(--color-white)] relative overflow-hidden">
       {/* Background ambient decorative orb */}
@@ -27,7 +31,13 @@ export function AboutPreview() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
           {/* Left Column (6 cols): Editorial Company Story */}
-          <div className="lg:col-span-6 space-y-6">
+          <motion.div
+            initial={{ opacity: 0, x: reduced ? 0 : -48 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: reduced ? 0.01 : 0.9, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 space-y-6"
+          >
             <p className="text-base sm:text-lg text-[var(--color-text-secondary)] leading-relaxed">
             Founded by an alumnus of the Indian School of Business, UVOKA is a leading LinkedIn Personal branding agency helping executives, professionals and founders build unforgettable brands on LinkedIn. Our clientele ranges from C-level executives from Big4 companies to MBB Consultants to professionals like CAs and Lawyers, VCs and founders across industries like Fintech, risk management, real estate and B2B SaaS.
 
@@ -60,10 +70,16 @@ export function AboutPreview() {
                 Meet the Founder
               </Button>
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column (6 cols): Full-Height Video Screen */}
-          <div className="lg:col-span-6 flex">
+          <motion.div
+            initial={{ opacity: 0, x: reduced ? 0 : 48 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: reduced ? 0.01 : 0.9, delay: reduced ? 0 : 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6 flex"
+          >
             <div className="relative w-full min-h-[260px] sm:min-h-[340px] lg:h-full rounded-3xl bg-[var(--color-primary-dark)] flex items-center justify-center overflow-hidden group/video shadow-xl cursor-pointer">
               {/* Play Button */}
               <div className="relative z-10 w-16 h-16 rounded-full bg-white text-[var(--color-primary)] flex items-center justify-center shadow-lg transition-transform duration-300 group-hover/video:scale-110">
@@ -106,7 +122,7 @@ export function AboutPreview() {
                 ))}
               </div>
             </div> */}
-          </div>
+          </motion.div>
         </div>
       </Container>
     </section>

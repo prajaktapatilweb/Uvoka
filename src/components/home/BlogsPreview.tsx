@@ -118,7 +118,7 @@ export function BlogsPreview() {
             role="region"
             aria-roledescription="carousel"
             aria-label="UVOKA articles carousel"
-            className="-my-8 overflow-hidden py-8"
+            className="-my-10 overflow-hidden py-10"
           >
             <motion.div
               className="flex gap-6"
@@ -130,11 +130,19 @@ export function BlogsPreview() {
                 const articleHref = `/blogs/${post.slug}` as Route;
 
                 return (
-                  <article
+                  <motion.article
                     key={post.id}
                     aria-roledescription="slide"
                     aria-label={`${index + 1} of ${BLOG_POSTS.length}: ${post.title}`}
                     aria-hidden={isHidden}
+                    initial={{ opacity: 0, y: reduced ? 0 : 36 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: reduced ? 0.01 : 0.8,
+                      delay: reduced ? 0 : index < visibleCount ? index * 0.12 : 0,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                     /* drop-shadow (not box-shadow) so the shadow follows the cut-out shape */
                     className="group relative isolate flex min-w-0 shrink-0 flex-col pb-0 transition-[filter] duration-300 [filter:drop-shadow(0_14px_22px_rgba(43,15,58,0.14))] hover:[filter:drop-shadow(0_22px_32px_rgba(43,15,58,0.26))]"
                     style={{ width: cardWidth ? `${cardWidth}px` : `${100 / visibleCount}%` }}
@@ -224,7 +232,7 @@ export function BlogsPreview() {
                     >
                       <ArrowRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
                     </span>
-                  </article>
+                  </motion.article>
                 );
               })}
             </motion.div>

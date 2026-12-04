@@ -12,10 +12,6 @@ import { Navbar } from "../layout/Navbar";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const GOLD = "var(--color-gold, #c9ae78)";
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
-};
 
 
 /* ---- Hero image size controls (desktop) ----
@@ -172,55 +168,74 @@ export function HeroNew() {
               </span>
             </motion.div>
 
-            {/* Heading: "Brands" is struck out and replaced by "Legacies." */}
-             {/* Heading */}
-                         <motion.h1
-                           variants={fadeUp}
-                           initial="hidden"
-                           animate="visible"
-                           transition={{ delay: 0.12 }}
-                           className="mx-auto max-w-[900px]  text-[2.15rem] font-editorial font-extrabold leading-[1.1]  sm:text-5xl sm:leading-[1.08] md:text-5xl xl:mx-0 xl:text-[3.5rem] 2xl:text-[4.25rem]"
-                         >
-                             <span aria-hidden="true">
-              
-              
-                  <span className="block font-editorial font-black text-[1.22em] tracking-tight text-[#131214]">We build</span>
+            {/* Heading: "We build" first, then "Brands" (struck out), then "Legacies." one by one from below */}
+            <h1 className="mx-auto max-w-[900px] text-[2.15rem] font-editorial font-extrabold leading-[1.1] sm:text-5xl sm:leading-[1.08] md:text-5xl xl:mx-0 xl:text-[3.5rem] 2xl:text-[4.25rem]">
               <span className="sr-only">We build Legacies.</span>
-               <span className="relative my-1 inline-block text-[0.8em] font-editorial font-bold leading-none text-[var(--brand-charcoal)]/35">
-                  Brands
+              <span aria-hidden="true">
+                {/* 1st word group: "We build" */}
+                <span className="block overflow-hidden">
                   <motion.span
-                    className="absolute left-[-3%] top-1/2 h-[0.1em] w-[106%] origin-left rounded-full bg-[var(--brand-purple)] "
-                    initial={{ scaleX: reduced ? 1 : 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: reduced ? 0 : 0.6, delay: reduced ? 0 : 1, ease: "easeOut" }}
-                  />
-                </span>
-                <span className="relative block w-fit  font-editorial font-extrabold  text-[var(--brand-purple)] max-lg:mx-auto">
-                  Legacies.
-                  <svg
-                    viewBox="0 0 300 12"
-                    preserveAspectRatio="none"
-                    className="absolute -bottom-1 left-0 h-2.5 w-full"
+                    initial={{ y: reduced ? 0 : "105%", opacity: reduced ? 1 : 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: reduced ? 0 : 0.7, delay: reduced ? 0 : 0.08, ease }}
+                    className="block font-editorial font-black text-[1.22em] tracking-tight text-[#131214]"
                   >
-                    <motion.path
-                      d="M2 8 C 60 1, 140 1, 298 7"
-                      fill="none"
-                      stroke={GOLD}
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                      initial={{ pathLength: reduced ? 1 : 0 }}
-                      animate={{ pathLength: 1 }}
-                      transition={{ duration: reduced ? 0 : 0.9, delay: reduced ? 0 : 1.4, ease: "easeOut" }}
+                    We build
+                  </motion.span>
+                </span>
+
+                {/* 2nd word: "Brands" + strikethrough */}
+                <span className="block overflow-hidden">
+                  <motion.span
+                    initial={{ y: reduced ? 0 : "105%", opacity: reduced ? 1 : 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: reduced ? 0 : 0.7, delay: reduced ? 0 : 0.28, ease }}
+                    className="relative my-1 inline-block text-[0.8em] font-editorial font-bold leading-none text-[var(--brand-charcoal)]/35"
+                  >
+                    Brands
+                    <motion.span
+                      className="absolute left-[-3%] top-1/2 h-[0.1em] w-[106%] origin-left rounded-full bg-[var(--brand-purple)]"
+                      initial={{ scaleX: reduced ? 1 : 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: reduced ? 0 : 0.6, delay: reduced ? 0 : 0.85, ease: "easeOut" }}
                     />
-                  </svg>
+                  </motion.span>
+                </span>
+
+                {/* 3rd word: "Legacies." + underline */}
+                <span className="block overflow-hidden pb-3">
+                  <motion.span
+                    initial={{ y: reduced ? 0 : "105%", opacity: reduced ? 1 : 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0.48, ease }}
+                    className="relative block w-fit font-editorial font-extrabold text-[var(--brand-purple)] max-lg:mx-auto"
+                  >
+                    Legacies.
+                    <svg
+                      viewBox="0 0 300 12"
+                      preserveAspectRatio="none"
+                      className="absolute -bottom-1 left-0 h-2.5 w-full"
+                    >
+                      <motion.path
+                        d="M2 8 C 60 1, 140 1, 298 7"
+                        fill="none"
+                        stroke={GOLD}
+                        strokeWidth="3"
+                        strokeLinecap="round"
+                        initial={{ pathLength: reduced ? 1 : 0 }}
+                        animate={{ pathLength: 1 }}
+                        transition={{ duration: reduced ? 0 : 0.9, delay: reduced ? 0 : 1.2, ease: "easeOut" }}
+                      />
+                    </svg>
+                  </motion.span>
                 </span>
               </span>
-            </motion.h1>
+            </h1>
 
             <motion.p
               initial={{ opacity: 0, y: reduced ? 0 : 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0.2, ease }}
+              transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0.65, ease }}
               className="mx-auto mt-8 max-w-xl text-base leading-[1.65] text-[var(--brand-charcoal)]/90 sm:text-lg lg:mx-0" style={{color:'#131214'}}
             >
               We help founders, executives, professionals and companies build LinkedIn presences that lead, influence and last.
@@ -229,7 +244,7 @@ export function HeroNew() {
             <motion.div
               initial={{ opacity: 0, y: reduced ? 0 : 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0.32, ease }}
+              transition={{ duration: reduced ? 0 : 0.75, delay: reduced ? 0 : 0.78, ease }}
               className="mt-8 flex flex-col items-center rounded-2xl gap-3 sm:flex-row sm:justify-center lg:justify-start"
             >
               <MagneticButton>

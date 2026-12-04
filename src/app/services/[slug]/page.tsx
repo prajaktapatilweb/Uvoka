@@ -6,6 +6,7 @@ import { Container } from "@/components/common/Container";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Button } from "@/components/common/Button";
 import { Badge } from "@/components/common/Badge";
+import { LinkedInLeadGeneration } from "@/components/services/linkedin-lead-generation";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -38,6 +39,10 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   if (!service) {
     notFound();
+  }
+
+  if (slug === "linkedin-lead-generation") {
+    return <LinkedInLeadGeneration />;
   }
 
   return (

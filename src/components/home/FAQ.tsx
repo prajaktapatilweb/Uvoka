@@ -7,9 +7,11 @@ import { FAQS } from "@/data/homeData";
 import { Container } from "@/components/common/Container";
 import { Button } from "@/components/common/Button";
 import { Badge } from "@/components/common/Badge";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 export function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0); // First item open by default
+  const reduced = useReducedMotion();
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggleAccordion = (index: number) => {
     setOpenIndex((prev) => (prev === index ? null : index));
@@ -76,12 +78,14 @@ export function FAQ() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: true, amount: 0.15 }}
           variants={{
-            hidden: { opacity: 0 },
+            hidden: {},
             visible: {
-              opacity: 1,
-              transition: { staggerChildren: 0.1 },
+              transition: {
+                staggerChildren: reduced ? 0 : 0.15,
+                delayChildren: reduced ? 0 : 0.15,
+              },
             },
           }}
           className="space-y-4 max-w-5xl mx-auto"
@@ -94,14 +98,17 @@ export function FAQ() {
               <motion.div
                 key={faq.id}
                 variants={{
-                  hidden: { opacity: 0, y: 25 },
+                  hidden: { opacity: reduced ? 1 : 0, y: reduced ? 0 : 32 },
                   visible: {
                     opacity: 1,
                     y: 0,
-                    transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] },
+                    transition: {
+                      duration: reduced ? 0.01 : 0.65,
+                      ease: [0.22, 1, 0.36, 1],
+                    },
                   },
                 }}
-                className={`relative rounded-[10px] md:rounded-[10px] border transition-all duration-300 overflow-hidden group ${
+                className={`relative rounded-[10px] md:rounded-[10px] border transition-[background-color,border-color,box-shadow] duration-300 overflow-hidden group ${
                   isOpen
                     ? "bg-white border-[var(--color-primary)]/40 shadow-[0_12px_36px_rgba(82,33,102,0.08)] scale-[1.005]"
                     : "bg-white/80 backdrop-blur-md border-[var(--color-border)] hover:border-[var(--color-primary)]/30 hover:shadow-[0_8px_24px_rgba(82,33,102,0.04)]"
