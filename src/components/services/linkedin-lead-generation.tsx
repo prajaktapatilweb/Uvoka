@@ -28,6 +28,8 @@ import { Button } from "@/components/common/Button";
 import { LinkedInIcon } from "@/components/common/Icons";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { CONTACT, FAQS } from "./leadGenData";
+import { ServiceSectionHead } from "./ServiceSectionHead";
+import FavikonCounter from "../home/Favikon";
 
 /* Save as: components/services/LinkedInLeadGeneration.tsx
    Plain, readable typography on purpose (no decorative italic font). */
@@ -61,35 +63,8 @@ function Reveal({
   );
 }
 
-function SectionHead({
-  eyebrow,
-  title,
-  intro,
-  center = false,
-}: {
-  eyebrow: string;
-  title: string;
-  intro?: string;
-  center?: boolean;
-}) {
-  return (
-    <Reveal className={center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}>
-      <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-        <span className="h-px w-8 bg-gold" />
-        {eyebrow}
-      </p>
-      <h2 className="mt-3 font-body! text-3xl font-bold leading-tight text-charcoal sm:text-4xl">
-        {title}
-      </h2>
-      {intro && (
-        <p className="mt-4 text-base leading-relaxed text-text-secondary sm:text-lg">{intro}</p>
-      )}
-    </Reveal>
-  );
-}
-
 const cardBase =
-  "group rounded-2xl border border-[var(--color-border)] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_50px_-20px_rgba(82,33,102,0.3)]";
+  "group rounded-[12px] border border-[var(--color-border)] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_50px_-20px_rgba(82,33,102,0.3)]";
 
 const iconTile =
   "flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-gradient-to-br group-hover:from-primary group-hover:to-primary-dark group-hover:text-white";
@@ -348,7 +323,7 @@ export function LinkedInLeadGeneration() {
       {/* ============================ WHO IT'S FOR ============================ */}
       <section className="bg-white py-16 md:py-24">
         <Container>
-          <SectionHead
+          <ServiceSectionHead
             eyebrow="Who it's for"
             title="LinkedIn lead generation for teams that sell high-value work"
             intro="Outreach works best when the buyer is on LinkedIn and each deal is worth the effort of a real conversation."
@@ -360,7 +335,7 @@ export function LinkedInLeadGeneration() {
                 <Reveal key={w.title} delay={i * 0.1}>
                   <div className={`${cardBase} h-full`}>
                     <span className={iconTile}><Icon className="h-6 w-6" /></span>
-                    <h3 className="mt-5 font-body! text-xl font-bold text-charcoal">{w.title}</h3>
+                    <h4 className="mt-5 font-body! text-xl font-bold text-charcoal">{w.title}</h4>
                     <p className="mt-3 text-[15px] leading-relaxed text-text-secondary">{w.text}</p>
                   </div>
                 </Reveal>
@@ -373,7 +348,7 @@ export function LinkedInLeadGeneration() {
       {/* ============================ WHAT'S INCLUDED ============================ */}
       <section className="bg-[var(--color-ivory)]/60 py-16 md:py-24">
         <Container>
-          <SectionHead
+          <ServiceSectionHead
             eyebrow="What's included"
             title="What our LinkedIn lead generation services include"
             intro="A complete system, from who you target to how results are reported."
@@ -388,7 +363,7 @@ export function LinkedInLeadGeneration() {
                       <span className={iconTile}><Icon className="h-6 w-6" /></span>
                       <span className="font-body text-sm font-semibold text-gold">0{i + 1}</span>
                     </div>
-                    <h3 className="mt-5 font-body! text-lg font-bold text-charcoal">{it.title}</h3>
+                    <h4 className="mt-5 font-body! text-lg font-bold text-charcoal">{it.title}</h4>
                     <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">{it.text}</p>
                   </div>
                 </Reveal>
@@ -408,7 +383,7 @@ export function LinkedInLeadGeneration() {
         <Container>
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
-              <SectionHead
+              <ServiceSectionHead
                 eyebrow="Our outreach method"
                 title="Outreach that earns replies and protects your account"
                 intro="Many LinkedIn lead generation agencies rely on automation tools that risk restrictions and read like spam. We do the opposite: fewer, better messages written for the person receiving them."
@@ -464,7 +439,7 @@ export function LinkedInLeadGeneration() {
       {/* ============================ PROCESS ============================ */}
       <section id="how-it-works" className="scroll-mt-24 bg-[var(--color-ivory)]/60 py-16 md:py-24">
         <Container>
-          <SectionHead
+          <ServiceSectionHead
             center
             eyebrow="Our process"
             title="How our LinkedIn lead generation process works"
@@ -479,7 +454,7 @@ export function LinkedInLeadGeneration() {
                     {i + 1}
                   </span>
                   <div className="lg:mt-5">
-                    <h3 className="font-body! text-lg font-bold text-charcoal">{p.title}</h3>
+                    <h4 className="font-body! text-lg font-bold text-charcoal">{p.title}</h4>
                     <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">{p.text}</p>
                   </div>
                 </div>
@@ -497,7 +472,7 @@ export function LinkedInLeadGeneration() {
       {/* ============================ RESULTS ============================ */}
       <section className="bg-white py-16 md:py-24">
         <Container>
-          <SectionHead
+          <ServiceSectionHead
             center
             eyebrow="Expected results"
             title="Results we measure and report"
@@ -510,7 +485,7 @@ export function LinkedInLeadGeneration() {
                   <p className="bg-gradient-to-br from-primary to-primary-muted bg-clip-text font-body text-5xl font-extrabold text-transparent">
                     {x.big}
                   </p>
-                  <h3 className="mt-3 font-body! text-lg font-bold text-charcoal">{x.title}</h3>
+                  <h4 className="mt-3 font-body! text-lg font-bold text-charcoal">{x.title}</h4>
                   <p className="mt-2 text-[15px] leading-relaxed text-text-secondary">{x.text}</p>
                 </div>
               </Reveal>
@@ -525,9 +500,10 @@ export function LinkedInLeadGeneration() {
       </section>
 
       {/* ============================ PROOF ============================ */}
-      <section className="bg-[var(--color-ivory)]/60 py-16 md:py-24">
+      <FavikonCounter/>
+      {/* <section className="bg-[var(--color-ivory)]/60 py-16 md:py-24">
         <Container>
-          <SectionHead center eyebrow="Proof" title="Credibility that makes outreach work" />
+          <ServiceSectionHead center eyebrow="Proof" title="Credibility that makes outreach work" />
           <div className="mx-auto mt-12 grid max-w-5xl grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
             {PROOF.map((p, i) => (
               <Reveal key={`${p.value}-${i}`} delay={i * 0.08}>
@@ -550,19 +526,19 @@ export function LinkedInLeadGeneration() {
             </Link>
           </Reveal>
         </Container>
-      </section>
+      </section> */}
 
       {/* ============================ RELATED SERVICES ============================ */}
       <section className="bg-white py-16 md:py-24">
         <Container>
-          <SectionHead eyebrow="Related services" title="Pair it with these services" />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ServiceSectionHead eyebrow="Related services" title="Pair it with these services" />
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 ">
             {RELATED.map((s, i) => (
-              <Reveal key={s.title} delay={i * 0.08}>
+              <Reveal key={s.title} delay={i * 0.08} >
                 <Link href={r(s.href)} className={`${cardBase} flex h-full flex-col`}>
-                  <h3 className="font-body! text-lg font-bold leading-snug text-charcoal transition-colors group-hover:text-primary">
+                  <h4 className="font-body! text-lg font-bold leading-snug text-charcoal transition-colors group-hover:text-primary">
                     {s.title}
-                  </h3>
+                  </h4>
                   <p className="mt-2 flex-1 text-[15px] leading-relaxed text-text-secondary">{s.text}</p>
                   <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
                     Learn more
@@ -585,11 +561,11 @@ export function LinkedInLeadGeneration() {
       {/* ============================ FAQ ============================ */}
       <section className="bg-[var(--color-ivory)]/60 py-16 md:py-24">
         <Container>
-          <SectionHead center eyebrow="FAQ" title="Questions about LinkedIn lead generation" />
+          <ServiceSectionHead center eyebrow="FAQ" title="Questions about LinkedIn lead generation" />
           <div className="mx-auto mt-12 max-w-3xl space-y-3">
             {FAQS.map((f, i) => (
               <Reveal key={f.q} delay={i * 0.04}>
-                <details className="group rounded-2xl border border-[var(--color-border)] bg-white shadow-sm open:border-primary/30 open:shadow-md">
+                <details className="group rounded-[10px] border border-[var(--color-border)] bg-white shadow-sm open:border-primary/30 open:shadow-md">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-body text-base font-semibold text-charcoal marker:hidden [&::-webkit-details-marker]:hidden">
                     {f.q}
                     <ChevronDown className="h-5 w-5 shrink-0 text-primary transition-transform duration-300 group-open:rotate-180" />
@@ -612,9 +588,9 @@ export function LinkedInLeadGeneration() {
               <div aria-hidden="true" className="absolute inset-0 opacity-[0.05] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:22px_22px]" />
 
               <div className="relative mx-auto max-w-2xl">
-                <h2 className="font-body! text-3xl font-bold leading-tight !text-white sm:text-4xl">
+                <h3 className="font-body! text-3xl font-bold leading-tight !text-white sm:text-4xl">
                   Ready to turn LinkedIn into a pipeline?
-                </h2>
+                </h3>
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
                   <Button
                     href="/contact"
